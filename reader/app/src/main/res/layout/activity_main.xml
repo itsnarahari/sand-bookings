@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:id="@+id/main_activity_root_layout"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/textViewSimInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="32dp"
+        android:text="SIM Information will appear here."
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/textViewListenerStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/textViewSimInfo"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="24dp"
+        android:text="SMS Listener: Inactive"
+        android:textSize="16sp" />
+
+    <!-- INSERT NEW UI ELEMENTS HERE, RELATIVE TO textViewListenerStatus -->
+
+    <!-- Snippet 1: Server Configuration Title -->
+    <TextView
+        android:id="@+id/textViewServerConfigTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/textViewListenerStatus"
+        android:layout_centerHorizontal="true"
+        android:text="Server URL Configuration"
+        android:textAppearance="?attr/textAppearanceSubtitle1"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Snippet 2: URL Input Field -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/textInputLayoutServerUrl"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/textViewServerConfigTitle"
+        android:layout_marginTop="8dp"
+        android:hint="Custom Server URL (e.g., https://my.server.com/)">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/editTextServerUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textUri"
+            android:imeOptions="actionDone"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Snippet 3: Save and Reset Buttons (LinearLayout for easier grouping) -->
+    <LinearLayout
+        android:id="@+id/layoutUrlButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_below="@id/textInputLayoutServerUrl"
+        android:layout_marginTop="16dp"
+        android:gravity="center_horizontal">
+
+        <Button
+            android:id="@+id/buttonSaveServerUrl"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:text="Save URL"/>
+
+        <Button
+            android:id="@+id/buttonResetToDefaultUrl"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Reset to Default"/>
+    </LinearLayout>
+
+    <!-- Snippet 4: Display Currently Effective URL -->
+    <TextView
+        android:id="@+id/textViewCurrentEffectiveUrlLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/layoutUrlButtons"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="16dp"
+        android:text="Effective Server URL:"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:id="@+id/textViewCurrentEffectiveUrl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/textViewCurrentEffectiveUrlLabel"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="4dp"
+        tools:text="https://api.default.com/"/>
+
+    <!-- Your existing buttonRequestPermissions (adjust layout_above or layout_alignParentBottom) -->
+    <Button
+        android:id="@+id/buttonRequestPermissions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="32dp"
+        android:text="Grant Permissions"
+        android:visibility="gone" /> <!-- Or visible if that's your default -->
+
+</RelativeLayout>
